@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="card">
+        <div class="search">
+            <input type="text" placeholder="enter city name" spellcheck="false">
+            <button><img src="images/search2.jpg"></button>
+        </div>
+        <div class="error">
+            <p>invalid city name</p>
+        </div>
+        <div class="weather">
+            <img src="images/sunny.jpg" class="weather-icon">
+            <h1 class="temp">22 °c</h1>
+            <h2 class="city">lahore</h2>
+            <div class="details">
+                <div class="col">
+                    <img src="images/humidity.jpg">
+                    <div>
+                        <p class="humidity">50%</p>
+                        <p>humidity</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <img src="images/wind.png">
+                    <div>
+                        <p class="wind">15 km/h</p>
+                        <p>wind speed</p>
+                    </div>
+                </div>
+            </div>
+            <script>
+                const apikey = "0f7657f21460ad36f4bc7fabd2dbe146";
+                const apiurl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+                const searchBox = document.querySelector(".search input")
+                const searchBtn = document.querySelector(".search button")
+                const weatherIcon = document.querySelector(".weather-icon")
+                async function checkweather(city) {
+                    const response = await fetch(apiurl + city + `&appid=${apikey}`)
+                    if(response.status == 404){
+                        document.querySelector(".error").style.display = "block";
+                        document.querySelector(".weather").style.display = "none";
+                    }else{
+                        var data = await response.json();
+                        document.querySelector(".city").innerHTML = data.name;
+                        document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
+                        document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+                        document.querySelector(".wind").innerHTML = data.wind.speed + " km/h";
+                        if (data.weather[0].main == "clouds") {
+                            weatherIcon.src = "images/mostly cloudy.png";
+                        } else if (data.weather[0].main == "rain") {
+                            weatherIcon.src = "images/rain.png";
+                        } else if (data.weather[0].main == "mostly sunny") {
+                            weatherIcon.src = "images/sunnycloudy.png";
+                        } else if (data.weather[0].main == "mostly cloudy") {
+                            weatherIcon.src = "images/mostly cloudy.png";
+                        } else if (data.weather[0].main == "scattered shower") {
+                            weatherIcon.src = "images/scattered shower.png";
+                        }
+                        document.querySelector(".weather").style.display = "block";
+                        document.querySelector(".error").style.display = "none";
+
+                    }
+
+
+                }
+                searchBtn.addEventListener("click", () => {
+                    checkweather(searchBox.value);
+
+                })
+
+            </script>
+
+</body>
+
+</html>
